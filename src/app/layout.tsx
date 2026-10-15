@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import DemoNotice from "./DemoNotice";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
@@ -64,74 +65,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: ["og-image.png"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-    },
-  },
+  // Fictional business: keep it out of search (see DemoNotice).
+  robots: { index: false, follow: false },
   icons: {
     icon: "icon.svg",
     apple: "apple-icon.png",
   },
   manifest: "site.webmanifest",
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": ["EntertainmentBusiness", "EventVenue"],
-  name: "Neon Arcade",
-  description:
-    "Private arcade party venue with classic cabinets, dedicated hosts, and catered packages in Sacramento, CA.",
-  url: SITE_URL,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "412 Retro Row",
-    addressLocality: "Sacramento",
-    addressRegion: "CA",
-    postalCode: "95814",
-    addressCountry: "US",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 38.5816,
-    longitude: -121.4944,
-  },
-  openingHours: [
-    "Mo-Th 15:00-22:00",
-    "Fr 15:00-24:00",
-    "Sa 12:00-24:00",
-    "Su 12:00-21:00",
-  ],
-  maximumAttendeeCapacity: 150,
-  priceRange: "$$",
-  currenciesAccepted: "USD",
-  paymentAccepted: "Cash, Credit Card",
-  amenityFeature: [
-    {
-      "@type": "LocationFeatureSpecification",
-      name: "Private Event Hosting",
-      value: true,
-    },
-    {
-      "@type": "LocationFeatureSpecification",
-      name: "Dedicated Party Host",
-      value: true,
-    },
-    {
-      "@type": "LocationFeatureSpecification",
-      name: "Catering Available",
-      value: true,
-    },
-    {
-      "@type": "LocationFeatureSpecification",
-      name: "Parking",
-      value: "Adjacent garage on 4th St",
-    },
-  ],
 };
 
 export default function RootLayout({
@@ -147,10 +87,6 @@ export default function RootLayout({
     >
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
       </head>
       <body className="bg-arcade-bg text-arcade-white">
         <a
@@ -160,6 +96,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        <DemoNotice />
       </body>
     </html>
   );

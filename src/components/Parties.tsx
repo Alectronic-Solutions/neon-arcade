@@ -121,7 +121,7 @@ export default function Parties() {
           className="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20"
           onSubmit={(e) => {
             e.preventDefault()
-            setDone(true)
+            if (time) setDone(true); else document.getElementById('date')?.focus()
           }}
         >
           <div className="grid content-start gap-9">

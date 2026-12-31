@@ -15,16 +15,15 @@ export interface PartyPackage {
   depositPercent: number
 }
 
-export interface ArcadeMachine {
+export interface Game {
   id: string
   name: string
-  manufacturer: string
-  year: number
-  era: 'golden-age' | 'classics' | 'fighters' | 'pinball-rhythm'
-  players: number
-  genre: string
-  coverImage: string
-  description: string
+  kind: string
+  players: string
+  line: string
+  color: string
+  /** Left half of a 12 by 10 pixel drawing. The right half is its mirror image. */
+  art: string[]
 }
 
 export interface DaySchedule {
@@ -44,7 +43,7 @@ export const partyPackages: PartyPackage[] = [
   {
     id: 'player1',
     name: 'Player 1',
-    tagline: 'Casual sessions with cabinet access and a dedicated block of time.',
+    tagline: 'Two easy hours, a slice each and plenty of tokens.',
     tier: 'player1',
     priceFlat: 0,
     pricePerGuest: 18,
@@ -69,7 +68,7 @@ export const partyPackages: PartyPackage[] = [
   {
     id: 'high-roller',
     name: 'High Roller',
-    tagline: 'Full private section, double the tokens, a dedicated host all night.',
+    tagline: 'Your own section, twice the tokens and a host who stays with you.',
     tier: 'high-roller',
     priceFlat: 0,
     pricePerGuest: 32,
@@ -86,10 +85,10 @@ export const partyPackages: PartyPackage[] = [
     perks: [
       'Dedicated party host assigned to your group',
       'Reserved section with signage',
-      'Token bundle + bonus 50 tokens per guest',
+      '50 bonus tokens per guest',
       'Priority access to all cabinets',
       'Complimentary birthday photo printout',
-      'Custom score board tracking throughout the night',
+      'Your own score board',
     ],
     featured: true,
     depositPercent: 30,
@@ -97,7 +96,7 @@ export const partyPackages: PartyPackage[] = [
   {
     id: 'royalty',
     name: 'Arcade Royalty',
-    tagline: 'Full venue buyout. Every cabinet. Your rules. Your night.',
+    tagline: 'The whole building. Every cabinet, doors closed to the public.',
     tier: 'royalty',
     priceFlat: 1800,
     pricePerGuest: 24,
@@ -107,17 +106,17 @@ export const partyPackages: PartyPackage[] = [
     tokensPerGuest: 600,
     foodInclusions: [
       'Catered pizza: unlimited pies, rotating specialty options',
-      'Slider & wing station for the full event',
+      'Slider and wing station for the full event',
       'Open soft bar: sodas, juices, lemonade, sparkling water',
-      'Dessert tower with branded cake or custom confection',
+      'Dessert tower with a cake made for you',
       'Dedicated catering staff on-site',
     ],
     perks: [
-      'Exclusive full-venue access. Closed to the public.',
+      'The whole venue, closed to the public',
       'VIP host team (1 host per 25 guests)',
-      'Custom event signage & branded wristbands',
+      'Event signs and wristbands with your name',
       'Token bundle loaded onto reusable arcade cards',
-      'DJ booth access with AUX input',
+      'Plug your own music into the DJ booth',
       'Dedicated parking block reserved in adjacent garage',
       'Event recap photo package delivered within 72 hours',
     ],
@@ -126,65 +125,56 @@ export const partyPackages: PartyPackage[] = [
   },
 ]
 
-export const arcadeMachines: ArcadeMachine[] = [
-  // 1970s Golden Age
-  { id: 'pong-72',            name: 'Pong',                       manufacturer: 'Atari',                   year: 1972, era: 'golden-age',     players: 2, genre: 'Sports / Table Tennis',      coverImage: '/games/pong.jpg', description: 'The two-paddle table tennis cabinet that launched the entire industry: a single white ball, a faint electronic blip, and a rivalry that never gets old.' },
-  { id: 'space-invaders-78',  name: 'Space Invaders',             manufacturer: 'Taito',                   year: 1978, era: 'golden-age',     players: 1, genre: 'Fixed Shooter',              coverImage: '/games/space-invaders.jpg', description: 'Marching rows of pixel invaders descend faster with every shot you land. The cabinet that turned arcades into a destination and gave the shooter genre its rulebook.' },
-  { id: 'asteroids-79',       name: 'Asteroids',                  manufacturer: 'Atari',                   year: 1979, era: 'golden-age',     players: 1, genre: 'Multi-Directional Shooter',  coverImage: '/games/asteroids.jpg', description: 'Vector-graphic rocks tumble and split as your ship drifts through zero gravity. Precision thrust control and a crisp white-on-black display, untouched since 1979.' },
-  { id: 'galaxian-79',        name: 'Galaxian',                   manufacturer: 'Namco',                   year: 1979, era: 'golden-age',     players: 1, genre: 'Fixed Shooter',              coverImage: '/games/galaxian.jpg', description: 'Color enemy formations break ranks and dive straight at your ship. Namco\'s answer to Space Invaders added speed, color, and a dive-bombing twist of its own.' },
+/** Twelve games made up for this demo. The floor has two of each, so 24 cabinets. */
+export const games: Game[] = [
+  { id: "comet-janitor", name: "Comet Janitor", kind: "Catch and sweep", players: "1 player", line: "Space is filthy. Somebody has to clean it up.", color: "#00F0FF", art: [".....#", "....##", "....##", "...###", "...#.#", "...###", "..####", ".#####", ".#.###", "....##"] },
+  { id: "crab-nebula", name: "Crab Nebula", kind: "Shooter", players: "2 players", line: "They only move sideways. There are a lot of them.", color: "#FF4FA3", art: ["##....", "#.#..#", "##.###", ".#####", ".##.##", ".#####", "..####", ".#.###", "#..#..", "...#.."] },
+  { id: "mantis-fist", name: "Mantis Fist", kind: "Fighting", players: "2 players", line: "Eight fighters. One of them is a mantis, and it isn't fair.", color: "#39FF88", art: [".#....", "..#...", "...###", "..####", ".##.##", ".#####", "..####", "#..###", ".#..##", "..#..#"] },
+  { id: "last-bus-home", name: "Last Bus Home", kind: "Driving", players: "1 player", line: "A real steering wheel, a full bus and eleven minutes to midnight.", color: "#FFE600", art: [".#####", ".#....", ".#....", ".#....", ".#####", ".#####", ".#..##", ".#####", ".#####", "..##.."] },
+  { id: "turnip-siege", name: "Turnip Siege", kind: "Strategy", players: "4 players", line: "Hold the garden wall. The rabbits have ladders now.", color: "#C79BFF", art: ["...#.#", "..##.#", "...###", "..####", ".#####", ".#####", ".#####", "..####", "....##", ".....#"] },
+  { id: "ghost-tenant", name: "Ghost Tenant", kind: "Maze", players: "1 player", line: "You are the ghost. The new owners will not leave.", color: "#9FE8FF", art: ["...###", "..####", ".#####", ".#..##", ".#..##", ".#####", ".#####", ".#####", ".#####", ".#.##."] },
+  { id: "deep-fry", name: "Deep Fry", kind: "Reaction", players: "2 players", line: "Six baskets, one pair of hands and a dinner rush.", color: "#FF9A3D", art: [".#.#.#", ".#.#.#", ".#.#.#", ".#.#.#", ".#####", ".#####", "..####", "..####", "..####", "..####"] },
+  { id: "night-owl", name: "Night Owl Courier", kind: "Side scroller", players: "1 player", line: "Deliver the mail before sunrise. Mind the power lines.", color: "#00F0FF", art: [".#....", ".##..#", ".#####", ".#..##", ".#..#.", ".#####", "..####", "..####", "...###", "...#.."] },
+  { id: "step-riot", name: "Step Riot", kind: "Dancing", players: "2 players", line: "Four arrows, loud speakers and nowhere to hide.", color: "#FF4FA3", art: [".....#", "....##", "...###", "..####", ".#####", "....##", "....##", "....##", "....##", "....##"] },
+  { id: "gutterball", name: "Gutterball", kind: "Trackball bowling", players: "4 players", line: "Spin the big ball. Blame the cabinet.", color: "#39FF88", art: ["....##", "....##", "....##", ".....#", "....##", "...###", "...###", "...###", "...###", "....##"] },
+  { id: "haunted-laundromat", name: "Haunted Laundromat", kind: "Pinball", players: "4 players", line: "Three balls in the dryer and a sock that locks the gate.", color: "#C79BFF", art: [".#####", ".#.###", ".#####", ".###..", ".##...", ".##...", ".##...", ".###..", ".#####", ".#####"] },
+  { id: "paper-dragon", name: "Paper Dragon", kind: "Team brawler", players: "4 players", line: "Four players inside one dragon. Someone has to be the back legs.", color: "#FFE600", art: ["#....#", "##...#", ".##.##", "..####", "..#.##", "..####", "...###", "....##", "...##.", "..#..."] },
+]
 
-  // 1980s Classics
-  { id: 'centipede-80',       name: 'Centipede',                  manufacturer: 'Atari',                   year: 1980, era: 'classics',       players: 2, genre: 'Fixed Shooter',              coverImage: '/games/centipede.jpg', description: 'A segmented centipede winds down through a mushroom field while spiders and fleas crowd the screen. The trackball control makes every shot feel surgical.' },
-  { id: 'pac-man-80',         name: 'Pac-Man',                    manufacturer: 'Namco',                   year: 1980, era: 'classics',       players: 1, genre: 'Maze Chase',                 coverImage: '/games/pac-man.png', description: 'Four ghosts, one maze, and a power pellet that flips the chase. The most recognizable cabinet in the building, still running the same routes it ran in 1980.' },
-  { id: 'donkey-kong-81',     name: 'Donkey Kong',                manufacturer: 'Nintendo',                year: 1981, era: 'classics',       players: 2, genre: 'Platform',                   coverImage: '/games/donkey-kong.jpg', description: 'Climb girders, dodge barrels, and rescue Pauline across four hand-built screens. Mario\'s very first cabinet, and the platformer\'s founding blueprint.' },
-  { id: 'galaga-81',          name: 'Galaga',                     manufacturer: 'Namco',                   year: 1981, era: 'classics',       players: 2, genre: 'Fixed Shooter',              coverImage: '/games/galaga.jpg', description: 'Tractor-beam capture lets enemy ships steal your fighter; rescue it for a dual-ship volley. Tight formations, tighter scoring, a shooter built for mastery.' },
-  { id: 'ms-pac-man-81',      name: 'Ms. Pac-Man',                manufacturer: 'Midway / Namco',          year: 1981, era: 'classics',       players: 2, genre: 'Maze Chase',                 coverImage: '/games/ms-pac-man.png', description: 'Four new mazes, faster ghosts, and a bow on top. The sequel that many players still rate above the original for sheer difficulty and maze variety.' },
-  { id: 'tron-82',            name: 'Tron',                       manufacturer: 'Midway',                  year: 1982, era: 'classics',       players: 1, genre: 'Multi-Game Action',          coverImage: '/games/tron.png', description: 'Four mini-games in one cabinet: Light Cycles, Tanks, the MCP Cone, and the I/O Tower, all wrapped in glowing grid-line vector art straight off the film.' },
-  { id: 'qbert-82',           name: "Q*Bert",                     manufacturer: 'Gottlieb',                year: 1982, era: 'classics',       players: 2, genre: 'Isometric Platform',         coverImage: '/games/qbert.jpg', description: 'Hop a pyramid of cubes to flip every color while dodging Coily the snake. The diagonal joystick and isometric grid still trip up first-timers every time.' },
-  { id: 'outrun-86',          name: 'OutRun',                     manufacturer: 'Sega',                    year: 1986, era: 'classics',       players: 1, genre: 'Racing',                     coverImage: '/games/outrun.png', description: 'A Ferrari, a coastal highway, and a branching route at every checkpoint. The sit-down cabinet with a moving steering wheel that made arcade racing feel cinematic.' },
-
-  // 1990s Fighters
-  { id: 'tmnt-89',            name: 'Teenage Mutant Ninja Turtles', manufacturer: 'Konami',               year: 1989, era: 'fighters',       players: 4, genre: "Beat 'em Up",                coverImage: '/games/tmnt.jpg', description: 'Four-player co-op brawling through Foot Soldiers and Shredder\'s lieutenants. Built for a full squad on one cabinet, cowabunga included.' },
-  { id: 'street-fighter-ii-91', name: 'Street Fighter II',        manufacturer: 'Capcom',                  year: 1991, era: 'fighters',       players: 2, genre: 'Fighting',                   coverImage: '/games/street-fighter-ii.jpg', description: 'Eight selectable fighters, special moves learned through muscle memory, and a head-to-head format that defined competitive arcade fighting for a generation.' },
-  { id: 'simpsons-91',        name: 'The Simpsons',               manufacturer: 'Konami',                  year: 1991, era: 'fighters',       players: 4, genre: "Beat 'em Up",                coverImage: '/games/simpsons.jpg', description: 'The whole family brawls through Springfield to rescue Maggie from Smithers. Four-player chaos with weapon pickups and a soundtrack lifted straight from the show.' },
-  { id: 'xmen-92',            name: 'X-Men',                      manufacturer: 'Konami',                  year: 1992, era: 'fighters',       players: 6, genre: "Beat 'em Up",                coverImage: '/games/xmen.png', description: 'Six players, six mutants, one Magneto. The widest cabinet on the floor, built for the largest beat-\'em-up roster ever fielded at once.' },
-  { id: 'mortal-kombat-92',   name: 'Mortal Kombat',              manufacturer: 'Midway',                  year: 1992, era: 'fighters',       players: 2, genre: 'Fighting',                   coverImage: '/games/mortal-kombat.jpg', description: 'Digitized fighters, finishing moves, and a rivalry with Street Fighter that split the arcade in two. Test your might, then test it again.' },
-  { id: 'nba-jam-93',         name: 'NBA Jam',                    manufacturer: 'Midway',                  year: 1993, era: 'fighters',       players: 4, genre: 'Sports / Basketball',        coverImage: '/games/nba-jam.jpg', description: 'Two-on-two arcade basketball with no fouls and gravity-defying dunks. Land three straight baskets and watch your player catch fire.' },
-  { id: 'tekken-94',          name: 'Tekken',                     manufacturer: 'Namco',                   year: 1994, era: 'fighters',       players: 2, genre: 'Fighting',                   coverImage: '/games/tekken.jpg', description: 'Fully 3D fighters with four-limb independent controls, brought to the arcade floor straight off Namco System 11 hardware. Tournament-grade depth in a single cabinet.' },
-
-  // Pinball & Rhythm
-  { id: 'addams-family-92',   name: 'The Addams Family',          manufacturer: 'Williams / Bally',        year: 1992, era: 'pinball-rhythm', players: 4, genre: 'Pinball',                    coverImage: '/games/addams-family.jpg', description: 'The best-selling pinball machine ever produced, complete with a swamp multi-ball, a talking Thing, and a vault that locks balls behind a hidden gate.' },
-  { id: 'medieval-madness-97', name: 'Medieval Madness',          manufacturer: 'Williams',                year: 1997, era: 'pinball-rhythm', players: 4, genre: 'Pinball',                    coverImage: '/games/medieval-madness.jpg', description: 'Catapult balls at rival castles until the walls collapse. Widely regarded as the high point of mechanical pinball design, with full voice-acted call-outs.' },
-  { id: 'ddr-98',             name: 'Dance Dance Revolution',     manufacturer: 'Konami',                  year: 1998, era: 'pinball-rhythm', players: 2, genre: 'Rhythm / Dance',             coverImage: '/games/ddr.png', description: 'A light-up dance platform that scores every step against the beat. The cabinet that proved a rhythm game could also be a full-body workout.' },
-  { id: 'guitar-hero-07',     name: 'Guitar Hero Arcade',         manufacturer: 'Raw Thrills / Activision', year: 2007, era: 'pinball-rhythm', players: 2, genre: 'Rhythm / Music',            coverImage: '/games/guitar-hero.jpg', description: 'A full-size plastic axe, scrolling fret notes, and a crowd meter that lives or dies on your timing. Trade solos head-to-head on the dual-cabinet setup.' },
-  { id: 'godzilla-21',        name: 'Godzilla Premium',           manufacturer: 'Stern Pinball',           year: 2021, era: 'pinball-rhythm', players: 4, genre: 'Pinball',                    coverImage: '/games/godzilla.jpg', description: 'A monster-scaled translite, a moving Godzilla figure that swats the ball field, and modern Stern code on a brand-new premium build.' },
+export const partyClock: { at: string; title: string; text: string }[] = [
+  { at: '0:00', title: 'Your host is at the door', text: 'Wristbands go on and every guest gets 450 tokens: 400 in the package and 50 on top.' },
+  { at: '0:10', title: 'Everybody plays', text: 'Your section has its own sign and its own score board. Your host adds the names.' },
+  { at: '1:15', title: 'Pizza lands', text: 'One whole pie for every 8 guests, with pitchers of soft drinks or lemonade on each table.' },
+  { at: '1:50', title: 'Cake', text: 'Bring your own. We light it, cut it and plate it, and the dessert platter comes out too.' },
+  { at: '2:05', title: 'Back to the cabinets', text: 'This is when the parents start playing.' },
+  { at: '2:50', title: 'Final scores', text: 'Your host reads out the board and prints a group photo to take home.' },
 ]
 
 export const faqItems: FaqItem[] = [
   {
     question: 'How much does it cost to book a private party at Neon Arcade?',
     answer:
-      "Player 1 starts at $18 per guest for a 2-hour block (10-40 guests). High Roller runs $32 per guest for 3 hours (20-80 guests). Arcade Royalty, our full-venue buyout, is a $1,800 flat rate plus $24 per guest for 5 hours and up to 150 guests. All three tiers include a token bundle, food, and a dedicated party host.",
+      "Player 1 starts at $18 per guest for a 2-hour block (10 to 40 guests). High Roller runs $32 per guest for 3 hours (20 to 80 guests). Arcade Royalty, our full-venue buyout, is a $1,800 flat rate plus $24 per guest for 5 hours and up to 150 guests. All three tiers include a token bundle, food, and a dedicated party host.",
   },
   {
     question: 'How many guests can Neon Arcade host?',
     answer:
-      'Our venue accommodates private events from 10 guests up to a maximum capacity of 150 guests for a full venue buyout.',
+      'From 10 guests up to 150. Over 80 guests means taking the whole venue.',
   },
   {
     question: 'How much is the deposit, and is it refundable?',
     answer:
-      'Deposits range from 20-30% of the estimated total depending on package, due at booking to secure your date. Deposits are non-refundable within 14 days of the event date.',
+      'Player 1 is 25%, High Roller 30% and Arcade Royalty 20% of the estimate. It holds your date. Deposits are non-refundable within 14 days of the event date.',
   },
   {
     question: 'Can I book a private event outside of regular arcade hours?',
     answer:
-      'Yes. Most weekdays offer a private morning-to-afternoon window (10:00 AM-3:00 PM) before we open to walk-in play, and Saturday mornings and Sunday afternoons have dedicated private windows as well. Friday nights are reserved for regular walk-in hours and are not available for private buyouts.',
+      'That is when private parties happen. Monday to Thursday they run between 10 AM and 3 PM, Saturday 10 AM to noon and Sunday noon to 4 PM. Friday is walk-in play only.',
   },
   {
     question: 'Is parking available at Neon Arcade?',
     answer:
-      'Yes, guests can park in the parking garage adjacent to our venue on 4th St, located at 412 Retro Row, Sacramento, CA 95814.',
+      'Yes. There is a garage right next door, with the entrance on 4th St.',
   },
   {
     question: 'What is included in the token bundles and food packages?',

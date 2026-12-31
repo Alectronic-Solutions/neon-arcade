@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Tilt_Neon } from "next/font/google";
 import DemoNotice from "./DemoNotice";
+import { DemoChat } from "@/components/DemoChat";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
@@ -16,9 +17,15 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const tiltNeon = Tilt_Neon({
+  variable: "--font-tilt",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 const TITLE = "Neon Arcade | Private Arcade Parties & Event Venue in Sacramento CA";
 const DESCRIPTION =
-  "Book Neon Arcade for private parties, corporate events, and birthday buyouts. Classic arcade cabinets, dedicated party hosts, and fully catered packages in Sacramento, CA.";
+  "Book Neon Arcade for private parties, corporate events, and birthday buyouts. 24 cabinets, a host for your group and food in the price, in Sacramento, CA.";
 
 export const viewport: Viewport = {
   themeColor: "#0B0A16",
@@ -55,7 +62,7 @@ export const metadata: Metadata = {
         url: "og-image.png",
         width: 1200,
         height: 630,
-        alt: "Neon Arcade — private arcade party venue in Sacramento, CA",
+        alt: "Neon Arcade, private arcade party venue in Sacramento, CA",
       },
     ],
   },
@@ -82,21 +89,38 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${tiltNeon.variable} antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <link rel="preconnect" href="https://images.unsplash.com" />
-      </head>
       <body className="bg-arcade-bg text-arcade-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded focus:bg-neon-cyan focus:text-arcade-bg focus:font-mono focus:font-bold focus:tracking-widest focus:uppercase focus:text-sm focus:py-3 focus:px-5"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-100 focus:bg-neon-cyan focus:px-5 focus:py-3 focus:font-bold focus:text-arcade-bg"
         >
           Skip to main content
         </a>
         {children}
         <DemoNotice />
+        <DemoChat
+          site="neon-arcade"
+          name="Neon Arcade"
+          note="AI assistant for a fictional arcade. It can make mistakes, and it can't book your party."
+          greeting="Party on the way? Tell me how many people and I'll tell you what fits."
+          starters={["What does a party for 25 kids cost?", "Can I book a Friday?", "Is there parking?"]}
+          base={process.env.NEXT_PUBLIC_BASE_PATH ?? ""}
+          pages={{ "/contact": "address and hours" }}
+          theme={{
+            "--chat-main": "#00F0FF",
+            "--chat-on-main": "#0B0A16",
+            "--chat-paper": "#15132B",
+            "--chat-card": "#2A2550",
+            "--chat-ink": "#F8F8FF",
+            "--chat-line": "rgb(248 248 255 / 0.3)",
+            "--chat-radius": "6px",
+            "--chat-font": "var(--font-geist-sans)",
+            "--chat-head-font": "var(--font-tilt)",
+          }}
+        />
       </body>
     </html>
   );

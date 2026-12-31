@@ -17,8 +17,7 @@ export default function CookiesPage() {
   return (
     <LegalPageLayout
       title="Cookie Policy"
-      lastUpdated="June 29, 2026"
-      intro="This Cookie Policy explains how Neon Arcade uses cookies on this website and how you can control them. It should be read together with our Privacy Policy."
+      intro="This Cookie Policy covers cookies on this website and how to control them in your browser. It should be read together with our Privacy Policy."
     >
       <LegalSection title="What Is a Cookie">
         <p>
@@ -28,13 +27,13 @@ export default function CookiesPage() {
 
       <LegalSection title="Cookies We Use">
         <p>
-          This website currently uses only essential and functional cookies needed for basic operation, such as remembering whether the mobile navigation menu is open. We do not currently use third party analytics cookies, advertising cookies, or tracking pixels.
+          This website sets no cookies. There are no analytics cookies, advertising cookies or tracking pixels.
         </p>
       </LegalSection>
 
       <LegalSection title="Controlling Cookies">
         <p>
-          Most web browsers let you control or delete cookies through their settings. You can usually find these settings in the &ldquo;Privacy&rdquo; or &ldquo;Security&rdquo; section of your browser. Blocking essential cookies may affect how some parts of the website function, such as the mobile menu.
+          Most web browsers let you control or delete cookies through their settings. You can usually find these settings in the &ldquo;Privacy&rdquo; or &ldquo;Security&rdquo; section of your browser. Blocking them does not change how this website works.
         </p>
       </LegalSection>
 
@@ -46,7 +45,7 @@ export default function CookiesPage() {
 
       <LegalSection title="Contact Us">
         <p>
-          Questions about this Cookie Policy can be sent to <a href="mailto:hello@neonarcade.com" className="text-neon-cyan hover:underline">hello@neonarcade.com</a>. See our <Link href="/privacy" className="text-neon-cyan hover:underline">Privacy Policy</Link> for more on how we handle information generally.
+          Questions about this Cookie Policy can be sent to <a href="mailto:hello@neonarcade.example" className="link">hello@neonarcade.example</a>. See our <Link href="/privacy" className="link">Privacy Policy</Link> for more on how we handle information generally.
         </p>
       </LegalSection>
     </LegalPageLayout>

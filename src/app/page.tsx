@@ -1,9 +1,8 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import PartyPackages from "@/components/PartyPackages";
-import EventBooking from "@/components/EventBooking";
-import GameCatalog from "@/components/GameCatalog";
-import Gallery from "@/components/Gallery";
+import Aisle from "@/components/Aisle";
+import Parties from "@/components/Parties";
+import Games from "@/components/Games";
+import PartyClock from "@/components/PartyClock";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import { partyPackages, faqItems } from "@/data/arcade";
@@ -67,13 +66,10 @@ export default function Page() {
       />
       <Navbar />
       <main id="main-content">
-        <Hero />
-        <PartyPackages />
-        <section id="book" className="py-16 sm:py-24 px-5 sm:px-6 bg-arcade-bg">
-          <EventBooking />
-        </section>
-        <GameCatalog />
-        <Gallery />
+        <Aisle />
+        <Parties />
+        <PartyClock />
+        <Games />
         <FAQ />
       </main>
       <Footer />

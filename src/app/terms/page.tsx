@@ -16,7 +16,6 @@ export default function TermsPage() {
   return (
     <LegalPageLayout
       title="Terms of Service"
-      lastUpdated="June 29, 2026"
       intro="These Terms of Service ('Terms') govern your use of this website and any booking made with Neon Arcade for private events, parties, or walk-in free play at our venue at 412 Retro Row, Sacramento, CA 95814. By using this website or booking an event with us, you agree to these Terms."
     >
       <LegalSection title="Website Use">
@@ -36,7 +35,7 @@ export default function TermsPage() {
 
       <LegalSection title="Cancellations and Rescheduling">
         <p>
-          If you need to cancel or reschedule your event, contact us as soon as possible at <a href="mailto:hello@neonarcade.com" className="text-neon-cyan hover:underline">hello@neonarcade.com</a>. Rescheduling requests made more than 14 days before your event date will be accommodated where availability allows. Deposits are non-refundable within 14 days of the event date, as described above.
+          If you need to cancel or reschedule your event, contact us as soon as possible at <a href="mailto:hello@neonarcade.example" className="link">hello@neonarcade.example</a>. Rescheduling requests made more than 14 days before your event date will be accommodated where availability allows. Deposits are non-refundable within 14 days of the event date, as described above.
         </p>
       </LegalSection>
 
@@ -66,7 +65,7 @@ export default function TermsPage() {
 
       <LegalSection title="Changes to These Terms">
         <p>
-          We may update these Terms from time to time. Changes will be posted on this page with a revised &ldquo;last updated&rdquo; date. Continued use of the website or an existing confirmed booking will be honored under the Terms in effect at the time the deposit was paid.
+          We may update these Terms from time to time. Changes will be posted on this page. Continued use of the website or an existing confirmed booking will be honored under the Terms in effect at the time the deposit was paid.
         </p>
       </LegalSection>
 
@@ -78,7 +77,7 @@ export default function TermsPage() {
           Neon Arcade<br />
           412 Retro Row<br />
           Sacramento, CA 95814<br />
-          <a href="mailto:hello@neonarcade.com" className="text-neon-cyan hover:underline">hello@neonarcade.com</a>
+          <a href="mailto:hello@neonarcade.example" className="link">hello@neonarcade.example</a>
         </p>
       </LegalSection>
     </LegalPageLayout>

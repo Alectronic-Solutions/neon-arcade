@@ -107,7 +107,7 @@ export default function Parties() {
                 <summary className="link inline-block py-1">Everything in {p.name}</summary>
                 <ul className="mt-4 grid gap-x-10 gap-y-2 text-arcade-soft sm:grid-cols-2 lg:grid-cols-3">
                   {[...p.foodInclusions, ...p.perks].map((x) => (
-                    <li key={x} className="border-l-2 border-white/20 pl-3">{x}</li>
+                    <li key={x} className="border-t border-white/20 pt-3">{x}</li>
                   ))}
                 </ul>
               </details>
@@ -187,7 +187,7 @@ export default function Parties() {
               </dl>
               <button type="submit" className="btn btn-hot mt-7 w-full">Ask for this date</button>
               {done && (
-                <p role="status" className="mt-5 border-l-4 border-crt-green pl-4">
+                <p role="status" className="mt-5 border-t-2 border-crt-green pt-4">
                   {pkg.name} for {guests} on {new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })} at {time}. This is a demo, so nothing was sent or booked.
                 </p>
               )}

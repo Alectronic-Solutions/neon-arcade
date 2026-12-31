@@ -108,7 +108,7 @@ export default function RootLayout({
           greeting="Party on the way? Tell me how many people and I'll tell you what fits."
           starters={["What does a party for 25 kids cost?", "Can I book a Friday?", "Is there parking?"]}
           base={process.env.NEXT_PUBLIC_BASE_PATH ?? ""}
-          pages={{ "/contact": "address and hours" }}
+          pages={{ "/contact": "the address and hours" }}
           theme={{
             "--chat-main": "#00F0FF",
             "--chat-on-main": "#0B0A16",

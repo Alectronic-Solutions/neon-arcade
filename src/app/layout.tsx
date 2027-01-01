@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Tilt_Neon } from "next/font/google";
 import DemoNotice from "./DemoNotice";
 import { DemoChat } from "@/components/DemoChat";
 import "./globals.css";
+import "./reveal.css";
 import { SITE_URL } from "@/lib/site";
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
 

@@ -4,6 +4,7 @@ import DemoNotice from "./DemoNotice";
 import { DemoChat } from "@/components/DemoChat";
 import "./globals.css";
 import "./reveal.css";
+import "./lines.css";
 import { SITE_URL } from "@/lib/site";
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
 

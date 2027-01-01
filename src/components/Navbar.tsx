@@ -36,7 +36,8 @@ export default function Navbar() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-arcade-bg/95">
+    <div className="sticky top-0 z-50 h-0">
+      <header className="absolute inset-x-0 top-0 bg-arcade-bg/95">
       <nav aria-label="Main" className="wrap flex h-16 items-center justify-between gap-6">
         <Link href="/" className="sign-text text-2xl sm:text-3xl" onClick={() => setOpen(false)}>Neon Arcade</Link>
         <ul className="hidden items-center gap-8 lg:flex">
@@ -63,5 +64,6 @@ export default function Navbar() {
         </div>
       )}
     </header>
+      </div>
   )
 }

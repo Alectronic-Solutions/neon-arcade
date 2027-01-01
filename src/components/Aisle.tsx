@@ -1,24 +1,31 @@
 'use client'
 
-import { Fragment, useEffect, useRef } from 'react'
-import { games } from '@/data/arcade'
-import Cabinet3D from './Cabinet3D'
+import { useEffect, useRef, useState } from 'react'
+import type { Path } from '@/lib/photo-gl'
+import { PhotoScene, type PhotoHandle } from './PhotoScene'
 import css from './aisle.module.css'
 
-const AISLE = 150
-const FLOOR = 185
-const GAP = 205
-const ROWS = [6, 5, 4, 3, 2, 1, 0]
-const SIGNS = [
-  { text: 'Play all 24 cabinets', style: { '--z': '-330px', '--at': 0.05, '--c': '#00F0FF' } },
-  { text: 'Tokens and food are in the price', style: { '--z': '-660px', '--at': 0.28, '--c': '#FF4FA3' } },
-  { text: 'Your host stays with you', style: { '--z': '-990px', '--at': 0.62, '--c': '#FFE600' } },
-]
+/** What you get, in the order you pass it on the way in. */
+const SIGNS = ['Play all 24 cabinets', 'Tokens and food are in the price', 'Your host stays with you', 'This could be your party']
 
-/** The opening: you walk down the arcade as you scroll. */
+/*
+  One walk through the door, in public/photos/tunnel: 0 is the front of the arcade, 1 is the hallway cut from the
+  same photo 2.84 times closer, so the two line up when the camera gets there, and 2 is a cabinet inside.
+*/
+const CLOSER = 2.84
+const IN = 0.5
+const DEEP = 0.78
+const zoomAt = (p: number) => CLOSER ** (p / IN)
+const walk: Path = (i, p) => (i === 0 ? { zoom: zoomAt(p) } : i === 1 ? { zoom: Math.max(1, zoomAt(p) / CLOSER) } : { z: 0.5 * (p - 0.7), zoom: 1.1 })
+const photoAt = (p: number) => (p < IN ? 0 : p < DEEP ? Math.min(1, (p - IN) / 0.04) : 1 + Math.min(1, (p - DEEP) / 0.08))
+
+/** The opening: you walk down the neon hallway and up to a cabinet as you scroll. */
 export default function Aisle() {
   const track = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const scene = useRef<PhotoHandle>(null)
+
+  const [sign, setSign] = useState(-1)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -30,6 +37,8 @@ export default function Aisle() {
       if (!t || !s) return
       const p = Math.min(1, Math.max(0, -t.getBoundingClientRect().top / Math.max(1, t.offsetHeight - s.offsetHeight)))
       s.style.setProperty('--p', p.toFixed(4))
+      scene.current?.to(photoAt(p), p)
+      setSign(p < 0.28 ? -1 : Math.min(SIGNS.length - 1, Math.floor((p - 0.28) / 0.17)))
     }
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -47,24 +56,7 @@ export default function Aisle() {
   return (
     <section ref={track} className={css.track}>
       <div ref={stage} className={css.stage}>
-        <div className={css.view} aria-hidden="true">
-          <div className={css.world}>
-            <div className={css.item}><div className={css.wall}><b>This could be your party</b><i /></div></div>
-            <div className={css.item}><div className={css.floor} /></div>
-            <div className={css.item}><div className={css.ceiling} /></div>
-            {ROWS.map((row) => (
-              <Fragment key={row}>
-                {row % 2 === 0 && row > 0 && (
-                  <div className={css.item}>
-                    <div className={css.sign} style={SIGNS[row / 2 - 1].style as React.CSSProperties}>{SIGNS[row / 2 - 1].text}</div>
-                  </div>
-                )}
-                <Cabinet3D game={games[(row * 2) % 12]} side={-1} aisle={AISLE} floor={FLOOR} z={130 - row * GAP} />
-                <Cabinet3D game={games[(row * 2 + 1) % 12]} side={1} aisle={AISLE} floor={FLOOR} z={130 - row * GAP} />
-              </Fragment>
-            ))}
-          </div>
-        </div>
+        <PhotoScene handle={scene} dir="tunnel" count={3} width={2000} height={1250} at={[0.68, 0.735]} atPhone={[0.482, 0.742]} aim path={walk} className={css.view} />
         <div className={css.copy}>
           <h1 className={css.title}>Neon Arcade</h1>
           <p className={css.lead}>Private arcade parties in Sacramento for 10 to 150 people, from $18 a guest.</p>
@@ -73,9 +65,9 @@ export default function Aisle() {
           <a href="#book" className="btn btn-hot">Price your party</a>
           <a href="#packages" className="btn btn-line">See the packages</a>
         </div>
-        <ul className="sr-only">
-          {SIGNS.map((s) => (
-            <li key={s.text}>{s.text}</li>
+        <ul className={css.signs}>
+          {SIGNS.map((s, i) => (
+            <li key={s} data-on={i === sign || undefined}>{s}</li>
           ))}
         </ul>
       </div>

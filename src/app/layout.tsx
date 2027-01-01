@@ -4,6 +4,7 @@ import DemoNotice from "./DemoNotice";
 import { DemoChat } from "@/components/DemoChat";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -92,6 +93,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${tiltNeon.variable} antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
+      </head>
       <body className="bg-arcade-bg text-arcade-white">
         <a
           href="#main-content"
@@ -99,6 +103,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <SampleBar />
         {children}
         <DemoNotice />
         <DemoChat

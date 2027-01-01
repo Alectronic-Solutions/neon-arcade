@@ -29,6 +29,7 @@ export default function Footer() {
       <div className="wrap mt-12 flex flex-wrap gap-x-6 gap-y-2 text-sm text-arcade-soft">
         {LEGAL.map(([l, h]) => <Link key={h} href={h} className="py-1 hover:text-white">{l}</Link>)}
         <a href="https://alectronicsolutions.com" className="py-1 hover:text-white">Site by Alectronic Solutions</a>
+        <span className="py-1">Opening photos by Element5 Digital and Dan Butler, from Pexels</span>
       </div>
     </footer>
   )

@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [
       {
-        url: "og-image.png",
+        url: "og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Neon Arcade, private arcade party venue in Sacramento, CA",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["og-image.png"],
+    images: ["og-image.jpg"],
   },
   // Fictional business: keep it out of search (see DemoNotice).
   robots: { index: false, follow: false },

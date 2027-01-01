@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: 'terms' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: 'terms' },
-  twitter: { title: TITLE, description: DESCRIPTION },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: 'terms', images: ['og-image.jpg'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['og-image.jpg'] },
 }
 
 export default function TermsPage() {

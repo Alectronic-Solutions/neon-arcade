@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: 'privacy' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: 'privacy' },
-  twitter: { title: TITLE, description: DESCRIPTION },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: 'privacy', images: ['og-image.jpg'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['og-image.jpg'] },
 }
 
 export default function PrivacyPage() {

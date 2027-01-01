@@ -4,7 +4,7 @@ import Hours from './Hours'
 const LINKS = [
   ['Packages', '/#packages'], ['Price your party', '/#book'], ['Games', '/#games'], ['How a party runs', '/#gallery'], ['Contact', '/contact'],
 ]
-const LEGAL = [['Privacy', '/privacy'], ['Terms', '/terms'], ['Cookies', '/cookies']]
+const LEGAL = [['Privacy', '/privacy'], ['Terms', '/terms'], ['Cookies', '/cookies'], ['Accessibility', '/accessibility']]
 
 export default function Footer() {
   return (

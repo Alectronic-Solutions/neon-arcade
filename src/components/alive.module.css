@@ -1,0 +1,35 @@
+/* Movement below the opening. Each package sign lights along its tube, Comet Janitor flies down the party timeline
+   eating the comets it passes, and the game characters march as you scroll. Nothing blinks on its own. Without
+   scroll timelines, or with reduced motion, the signs are lit and everyone stands still. */
+.tube { position: absolute; left: 0; right: 0; top: -2px; height: 3px; border-radius: 2px; background: var(--c); box-shadow: 0 0 6px var(--c), 0 0 22px var(--c); transform-origin: left; }
+.lit { text-shadow: 0 0 22px color-mix(in srgb, var(--c) 55%, transparent); }
+.lane { position: absolute; left: 0; top: 0; bottom: 0; width: 2.5rem; background: radial-gradient(circle, #ffe600 0 3px, transparent 3.5px) 50% 0 / 2.5rem 2.25rem repeat-y; display: none; }
+.party { position: relative; }
+.ship { position: absolute; left: 50%; top: 0; width: 3.25rem; margin-left: -1.625rem; display: none; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .level { view-timeline: --level; }
+    .tube { animation: light linear both; animation-timeline: --level; animation-range: entry 0% cover 34%; }
+    .party { view-timeline: --party; padding-left: 3.5rem; }
+    .lane { display: block; animation: eat linear both; animation-timeline: --party; animation-range: cover 38% cover 62%; }
+    .rail { position: absolute; left: 0; top: 0; bottom: 0; width: 2.5rem; animation: fly linear both; animation-timeline: --party; animation-range: cover 38% cover 62%; }
+    .ship { display: block; }
+    .march { animation: march linear both; animation-timeline: view(); }
+  }
+}
+@media (min-width: 640px) { .party { padding-left: 0; } .lane, .rail { left: -4.5rem; } }
+@keyframes light { from { transform: scaleX(0); } }
+@keyframes eat { from { clip-path: inset(0); } to { clip-path: inset(100% 0 0 0); } }
+@keyframes fly { from { transform: translateY(0); } to { transform: translateY(calc(100% - 3rem)); } }
+@keyframes march {
+  0%, 12.4% { transform: translate(-6px, 0); }
+  12.5%, 24.9% { transform: translate(0, -5px); }
+  25%, 37.4% { transform: translate(6px, 0); }
+  37.5%, 49.9% { transform: translate(0, -5px); }
+  50%, 62.4% { transform: translate(-6px, 0); }
+  62.5%, 74.9% { transform: translate(0, -5px); }
+  75%, 87.4% { transform: translate(6px, 0); }
+  87.5%, 100% { transform: translate(0, -5px); }
+}

@@ -1,4 +1,8 @@
-import { partyClock } from '@/data/arcade'
+import { games, partyClock } from '@/data/arcade'
+import PixelArt from './PixelArt'
+import css from './alive.module.css'
+
+const janitor = games[0]
 
 export default function PartyClock() {
   return (
@@ -8,6 +12,11 @@ export default function PartyClock() {
           <h2 className="h2">Three hours, start to finish</h2>
           <p className="mt-5 max-w-md text-lg text-[#e3cfee]">This is a High Roller party. You don&apos;t have to run any of it.</p>
         </div>
+        <div className={css.party}>
+          <span aria-hidden className={css.lane} />
+          <span aria-hidden className={css.rail}>
+            <span className={css.ship}><PixelArt art={janitor.art} color={janitor.color} /></span>
+          </span>
         <ol>
           {partyClock.map((s) => (
             <li key={s.at} className="grid grid-cols-[5rem_1fr] gap-4 border-t border-white/20 py-6 sm:grid-cols-[8rem_1fr]">
@@ -19,6 +28,7 @@ export default function PartyClock() {
             </li>
           ))}
         </ol>
+        </div>
       </div>
     </section>
   )

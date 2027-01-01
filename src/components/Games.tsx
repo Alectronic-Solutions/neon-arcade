@@ -1,6 +1,7 @@
 import { games } from '@/data/arcade'
 import CometGame from './CometGame'
 import PixelArt from './PixelArt'
+import css from './alive.module.css'
 
 export default function Games() {
   return (
@@ -12,7 +13,7 @@ export default function Games() {
         <ul className="grid content-start sm:grid-cols-2 sm:gap-x-10">
           {games.map((g) => (
             <li key={g.id} className="grid grid-cols-[4rem_1fr] items-start gap-5 border-t border-white/15 py-6">
-              <PixelArt art={g.art} color={g.color} className="w-16" />
+              <PixelArt art={g.art} color={g.color} className={`${css.march} w-16`} />
               <div>
                 <h3 className="text-lg font-extrabold leading-tight">{g.name}</h3>
                 <p className="mt-1.5 text-arcade-soft">{g.line}</p>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import css from './alive.module.css'
 import { operatingHours, partyPackages, type PartyPackage } from '@/data/arcade'
 
 const COLORS: Record<PartyPackage['tier'], string> = { player1: '#39FF88', 'high-roller': '#FF6FB5', royalty: '#FFE600' }
@@ -79,9 +80,10 @@ export default function Parties() {
         <h2 className="h2">Pick your level</h2>
         <ol className="mt-10 sm:mt-14">
           {partyPackages.map((p) => (
-            <li key={p.id} className="grid gap-x-10 gap-y-5 border-t-2 py-8 lg:grid-cols-[1.15fr_1fr_auto] lg:items-start" style={{ borderColor: COLORS[p.tier] }}>
+            <li key={p.id} className={`${css.level} relative grid gap-x-10 gap-y-5 border-t-2 border-white/15 py-8 lg:grid-cols-[1.15fr_1fr_auto] lg:items-start`} style={{ '--c': COLORS[p.tier] } as React.CSSProperties}>
+              <span aria-hidden className={css.tube} />
               <div>
-                <h3 className="text-3xl font-extrabold leading-none sm:text-5xl" style={{ color: COLORS[p.tier] }}>{p.name}</h3>
+                <h3 className={`${css.lit} text-3xl font-extrabold leading-none sm:text-5xl`} style={{ color: COLORS[p.tier] }}>{p.name}</h3>
                 <p className="mt-3 max-w-sm text-arcade-soft">{p.tagline}</p>
               </div>
               <dl className="grid grid-cols-3 gap-4 font-mono">

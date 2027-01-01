@@ -1,0 +1,17 @@
+/* A glass tube that lights up behind you.
+   Made by demo-site-tools/scroll.py: edit that and rerun. The bar is the browser's own, so dragging and keys still work. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(html, body)::-webkit-scrollbar { width: 14px; height: 14px; }
+  :is(html, body)::-webkit-scrollbar-track { background: linear-gradient(90deg, #0000 5px, #2a2650 5px 9px, #0000 9px) #07060f; }
+  :is(html, body)::-webkit-scrollbar-track-piece:start { background: linear-gradient(90deg, #ff2f9200, #ff2f9255 5px, #ff7fbd 5px, #ffe3f1 7px, #ff7fbd 9px, #ff2f9255 9px, #ff2f9200) #07060f; }
+  :is(html, body)::-webkit-scrollbar-thumb { min-height: 72px; border: 3px solid #0000; border-radius: 99px; background: linear-gradient(90deg, #00a9b8, #d6fdff 50%, #00a9b8); background-clip: padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:is(:hover, :active) { border-width: 2px; background: linear-gradient(90deg, #00f0ff, #fff 50%, #00f0ff); background-clip: padding-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #0000; }
+  ::-webkit-scrollbar-thumb { border: 3px solid #0000; border-radius: 99px; background: #6f69a8 padding-box; }
+  /* Firefox has its own two settings. In Chrome they would win over the rules above. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: #00f0ff #07060f; }
+    body * { scrollbar-color: #6f69a8 #0000; scrollbar-width: thin; }
+  }
+}

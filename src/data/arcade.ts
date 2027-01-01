@@ -83,7 +83,7 @@ export const partyPackages: PartyPackage[] = [
       'Birthday cake plating (BYO cake)',
     ],
     perks: [
-      'Dedicated party host assigned to your group',
+      'A host who stays with your group',
       'Reserved section with signage',
       '50 bonus tokens per guest',
       'Priority access to all cabinets',
@@ -109,7 +109,7 @@ export const partyPackages: PartyPackage[] = [
       'Slider and wing station for the full event',
       'Open soft bar: sodas, juices, lemonade, sparkling water',
       'Dessert tower with a cake made for you',
-      'Dedicated catering staff on-site',
+      'Our kitchen staff serves the food',
     ],
     perks: [
       'The whole venue, closed to the public',
@@ -117,7 +117,7 @@ export const partyPackages: PartyPackage[] = [
       'Event signs and wristbands with your name',
       'Token bundle loaded onto reusable arcade cards',
       'Plug your own music into the DJ booth',
-      'Dedicated parking block reserved in adjacent garage',
+      'A block of spaces held in the garage next door',
       'Event recap photo package delivered within 72 hours',
     ],
     featured: false,

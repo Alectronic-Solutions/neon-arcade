@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Aisle from "@/components/Aisle";
+import { OpeningVideo } from '@/components/OpeningVideo'
 import Parties from "@/components/Parties";
 import Games from "@/components/Games";
 import PartyClock from "@/components/PartyClock";
@@ -66,7 +67,24 @@ export default function Page() {
       />
       <Navbar />
       <main id="main-content">
-        <Aisle />
+        <section className="opening" aria-labelledby="hero-heading">
+          <OpeningVideo />
+          <div className="opening-words">
+            <h1 id="hero-heading" className="opening-title">Neon Arcade</h1>
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+              <p className="max-w-[30rem] text-lg leading-relaxed md:text-xl md:leading-relaxed">
+                Private arcade parties in Sacramento for 10 to 150 people, from $18 a guest.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href="#book" className="btn btn-hot">Price your party</a>
+                <a href="#packages" className="btn btn-line">See the packages</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div className="follow">
+          <Aisle />
+        </div>
         <Parties />
         <PartyClock />
         <Games />

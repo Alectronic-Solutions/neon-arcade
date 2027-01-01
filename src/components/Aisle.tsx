@@ -19,7 +19,7 @@ const zoomAt = (p: number) => CLOSER ** (p / IN)
 const walk: Path = (i, p) => (i === 0 ? { zoom: zoomAt(p) } : i === 1 ? { zoom: Math.max(1, zoomAt(p) / CLOSER) } : { z: 0.5 * (p - 0.7), zoom: 1.1 })
 const photoAt = (p: number) => (p < IN ? 0 : p < DEEP ? Math.min(1, (p - IN) / 0.04) : 1 + Math.min(1, (p - DEEP) / 0.08))
 
-/** The opening: you walk down the neon hallway and up to a cabinet as you scroll. */
+/** Under the opening film: you walk down the neon hallway and up to a cabinet as you scroll. */
 export default function Aisle() {
   const track = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -56,14 +56,10 @@ export default function Aisle() {
   return (
     <section ref={track} className={css.track}>
       <div ref={stage} className={css.stage}>
-        <PhotoScene handle={scene} dir="tunnel" count={3} width={2000} height={1250} at={[0.68, 0.735]} atPhone={[0.482, 0.742]} aim path={walk} className={css.view} />
+        <PhotoScene lazy handle={scene} dir="tunnel" count={3} width={2000} height={1250} at={[0.68, 0.735]} atPhone={[0.482, 0.742]} aim path={walk} className={css.view} />
         <div className={css.copy}>
-          <h1 className={css.title}>Neon Arcade</h1>
-          <p className={css.lead}>Private arcade parties in Sacramento for 10 to 150 people, from $18 a guest.</p>
-        </div>
-        <div className={css.actions}>
-          <a href="#book" className="btn btn-hot">Price your party</a>
-          <a href="#packages" className="btn btn-line">See the packages</a>
+          <h2 className={css.title}>Come on in</h2>
+          <p className={css.lead}>The door is at the end of the hallway. Keep walking.</p>
         </div>
         <ul className={css.signs}>
           {SIGNS.map((s, i) => (

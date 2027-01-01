@@ -35,3 +35,7 @@
 - **Banned Copy:** "Level up your party", "Step into a time machine", "Get your game on", "Nostalgia overload", "Ultimate gaming experience".
 - **Approved Tone:** Hospitality-focused, energetic, frictionless, authoritative. (e.g., "Private cabinet access.", "Unlimited free-play card bundles.", "Dedicated party host assigned to every booking.")
 - **Local SEO:** Inject JSON-LD schema for `EntertainmentBusiness` and `EventVenue`, defining maximum guest capacity, neighborhood cross-streets, parking details, and deposit structures.
+
+## The opening video
+
+`src/components/OpeningVideo.tsx` plays `public/video/opening.mp4` (and `opening-p.mp4`, an upright cut for phones) behind the home page heading. The first frame is a plain picture (`opening.avif`), so the page is complete without the video. It loads after the page, pauses off screen, has a pause button, and never loads with reduced motion or data saver. Layout is in `opening.css` beside it. The scroll scene sits right below in a `.follow` wrapper that fades it in.

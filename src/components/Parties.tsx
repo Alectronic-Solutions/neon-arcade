@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import css from './alive.module.css'
+import { sayThanks } from './ThankYou'
 import { operatingHours, partyPackages, type PartyPackage } from '@/data/arcade'
 
 const COLORS: Record<PartyPackage['tier'], string> = { player1: '#39FF88', 'high-roller': '#FF6FB5', royalty: '#FFE600' }
@@ -51,7 +52,6 @@ export default function Parties() {
   const [date, setDate] = useState('')
   const [time, setTime] = useState('')
   const [today, setToday] = useState('')
-  const [done, setDone] = useState(false)
   const pkg = partyPackages.find((p) => p.id === id)!
 
   useEffect(() => {
@@ -65,7 +65,6 @@ export default function Parties() {
     setId(next)
     setGuests((g) => Math.min(p.maxGuests, Math.max(p.minGuests, g)))
     setTime('')
-    setDone(false)
   }
 
   const day = date ? (new Date(`${date}T12:00:00`).getDay() + 6) % 7 : -1
@@ -123,7 +122,13 @@ export default function Parties() {
           className="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20"
           onSubmit={(e) => {
             e.preventDefault()
-            if (time) setDone(true); else document.getElementById('date')?.focus()
+            if (!time) {
+              document.getElementById('date')?.focus()
+              return
+            }
+            setDate('')
+            setTime('')
+            sayThanks()
           }}
         >
           <div className="grid content-start gap-9">
@@ -146,7 +151,7 @@ export default function Parties() {
               </div>
               <input
                 id="guests" type="range" min={pkg.minGuests} max={pkg.maxGuests} value={guests}
-                onChange={(e) => { setGuests(Number(e.target.value)); setDone(false) }}
+                onChange={(e) => setGuests(Number(e.target.value))}
                 className="mt-3 w-full"
               />
               <p className="flex justify-between font-mono text-sm text-arcade-muted"><span>{pkg.minGuests}</span><span>{pkg.maxGuests}</span></p>
@@ -155,11 +160,11 @@ export default function Parties() {
               <div>
                 <label htmlFor="date" className="label">Date</label>
                 <input id="date" type="date" required min={today} value={date} aria-describedby="date-help"
-                  onChange={(e) => { setDate(e.target.value); setTime(''); setDone(false) }} className="field mt-3" />
+                  onChange={(e) => { setDate(e.target.value); setTime('') }} className="field mt-3" />
               </div>
               <div>
                 <label htmlFor="time" className="label">Start time</label>
-                <select id="time" required value={time} disabled={!times.length} onChange={(e) => { setTime(e.target.value); setDone(false) }} className="field mt-3">
+                <select id="time" required value={time} disabled={!times.length} onChange={(e) => setTime(e.target.value)} className="field mt-3">
                   <option value="">{!date ? 'Pick a date first' : times.length ? 'Choose a time' : 'No room that day'}</option>
                   {times.map((t) => <option key={t}>{t}</option>)}
                 </select>
@@ -188,11 +193,6 @@ export default function Parties() {
                 <div className="flex justify-between gap-4 pt-2 text-arcade-soft"><dt>Deposit to hold it ({pkg.depositPercent}%)</dt><dd>{usd(Math.round((total * pkg.depositPercent) / 100))}</dd></div>
               </dl>
               <button type="submit" className="btn btn-hot mt-7 w-full">Ask for this date</button>
-              {done && (
-                <p role="status" className="mt-5 border-t-2 border-crt-green pt-4">
-                  {pkg.name} for {guests} on {new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })} at {time}. This is a demo, so nothing was sent or booked.
-                </p>
-              )}
             </div>
           </div>
         </form>

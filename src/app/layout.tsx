@@ -8,6 +8,7 @@ import "./lines.css";
 import "./scroll.css";
 import { SITE_URL } from "@/lib/site";
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
+import ThankYou from '@/components/ThankYou';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -109,6 +110,7 @@ export default function RootLayout({
         <SampleBar />
         {children}
         <DemoNotice />
+        <ThankYou />
         <DemoChat
           site="neon-arcade"
           name="Neon Arcade"

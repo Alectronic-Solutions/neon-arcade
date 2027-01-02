@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useInertBehind } from './useInertBehind'
 
 const LINKS = [
   { label: 'Packages', href: '/#packages' },
@@ -14,6 +15,8 @@ const LINKS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
+
+  useInertBehind(open, () => [toggle.current?.closest('header')])
 
   useEffect(() => {
     if (!open) return

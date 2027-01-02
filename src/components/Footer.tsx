@@ -8,7 +8,7 @@ const LEGAL = [['Privacy', '/privacy'], ['Terms', '/terms'], ['Cookies', '/cooki
 
 export default function Footer() {
   return (
-    <footer className="border-t-2 border-neon-cyan bg-arcade-surface pb-24 pt-14 sm:pb-10">
+    <footer className="border-t-2 border-neon-cyan bg-arcade-surface pb-10 pt-14">
       <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr]">
         <div>
           <p className="sign-text text-4xl">Neon Arcade</p>
@@ -28,6 +28,7 @@ export default function Footer() {
       </div>
       <div className="wrap mt-12 flex flex-wrap gap-x-6 gap-y-2 text-sm text-arcade-soft">
         {LEGAL.map(([l, h]) => <Link key={h} href={h} className="py-1 hover:text-white">{l}</Link>)}
+        <button type="button" data-ask className="py-1 hover:text-white">Ask a question</button>
         <a href="https://alectronicsolutions.com" className="py-1 hover:text-white">Site by Alectronic Solutions</a>
         <span className="py-1">Opening photos by Element5 Digital and Dan Butler, from Pexels</span>
       </div>

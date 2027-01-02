@@ -5,6 +5,8 @@
   --color-arcade-surface: #15132B;
   --color-arcade-white:   #F8F8FF;
   --color-arcade-muted:   #A39FD1;
+  --color-arcade-soft:    #CBC7EC;
+  
   --color-neon-cyan:      #00F0FF;
   --color-neon-magenta:   #FF007F;
   --color-neon-yellow:    #FFE600;
@@ -14,6 +16,7 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   /* Anchor jumps land below the fixed 64px nav instead of under it */
   scroll-padding-top: 5rem;
@@ -43,41 +46,9 @@ body {
   overflow-x: clip;
 }
 
-.phosphor-green {
-  text-shadow: 0 0 8px rgba(57, 255, 136, 0.45);
-}
-
-/* Horizontal rails: hide the scrollbar but keep swipe/scroll */
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
 :focus-visible {
   outline: 2px solid #00F0FF;
   outline-offset: 2px;
-}
-
-/* CRT phosphor scanline overlay — 1.5% opacity, no interaction */
-html::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 1px,
-    rgba(0, 0, 0, 0.015) 1px,
-    rgba(0, 0, 0, 0.015) 2px
-  );
-}
-
-.phosphor-cyan {
-  text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
 }
 
 ::selection {
@@ -104,32 +75,6 @@ input[type="date"] {
   color-scheme: dark;
 }
 
-/* Premium slim scrollbar */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #FF007F #15132B;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #15132B;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #00F0FF, #FF007F);
-  border-radius: 9999px;
-  border: 1px solid rgba(248, 248, 255, 0.05);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #FF007F, #00F0FF);
-  box-shadow: 0 0 8px rgba(255, 0, 127, 0.5);
-}
-
 /* Pointer cursor for all interactive elements */
 a,
 button,
@@ -153,4 +98,138 @@ input[type="file"],
 [tabindex]:not([tabindex="-1"]),
 summary {
   cursor: pointer;
+}
+
+:root { --font-sign: var(--font-tilt); }
+
+@layer components {
+  .wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 640px) { .wrap { padding-inline: 2.5rem; } }
+  .h1, .h2 { font-weight: 900; text-transform: uppercase; letter-spacing: 0.015em; line-height: 0.95; text-wrap: balance; }
+  .h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); }
+  .h2 { font-size: clamp(2.2rem, 6vw, 4rem); }
+  .sign-text { font-family: var(--font-sign); line-height: 1; color: #e9fdff; text-shadow: 0 0 3px #00f0ff, 0 0 14px #00b4ff; }
+  .label { font-weight: 700; font-size: 1.0625rem; }
+  .link { color: #00f0ff; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  .link:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.7rem 1.6rem; font-weight: 800; font-size: 1.0625rem; border-radius: 0.4rem; text-align: center; transition: transform 0.15s, background-color 0.15s; }
+  .btn:active { transform: translateY(2px); }
+  .btn-small { min-height: 2.75rem; font-size: 1rem; padding-block: 0.4rem; }
+  .btn-hot { background: #ff3d9a; color: #0b0a16; box-shadow: 0 4px 0 #8f0049; }
+  .btn-hot:hover { background: #ff74b8; }
+  .btn-line { border: 2px solid #00f0ff; color: #d9fdff; background: #0b0a16; }
+  .btn-line:hover { background: #0a3540; }
+  .pick { display: flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.5rem; border: 2px solid #5d57a0; border-radius: 0.4rem; font-weight: 700; text-align: center; }
+  .peer:checked + .pick { background: #00f0ff; border-color: #00f0ff; color: #0b0a16; }
+  .peer:focus-visible + .pick { outline: 3px solid #fff; outline-offset: 2px; }
+  .field { display: block; width: 100%; min-height: 3.25rem; padding: 0.6rem 0.9rem; background: #0b0a16; border: 2px solid #7f79c2; border-radius: 0.4rem; color: #f8f8ff; font-size: 1.0625rem; color-scheme: dark; }
+  .field:disabled { color: #a39fd1; }
+  .ticket { background: #0b0a16; padding: 1.5rem; border: 2px solid #5d57a0; }
+  @media (min-width: 640px) { .ticket { padding: 2.25rem; } }
+  .cabinet { max-width: 23rem; margin-inline: auto; background: #1d1940; border: 3px solid #00f0ff; border-radius: 1rem 1rem 0.4rem 0.4rem; overflow: hidden; }
+  .cabinet-top { font-family: var(--font-sign); font-size: 2rem; line-height: 1; text-align: center; padding: 0.9rem 0 1rem; color: #0b0a16; background: #00f0ff; }
+  .cabinet-panel { display: flex; align-items: center; gap: 0.9rem; padding: 1.1rem 1.6rem; background: #2a2550; }
+  .cabinet-panel i { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9ab4, #ff3d6e 45%, #8c1236); margin-right: auto; }
+  .cabinet-panel b { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #ffe600; }
+  .cabinet-panel b:nth-of-type(2) { background: #39ff88; }
+  .cabinet-panel b:nth-of-type(3) { background: #00f0ff; }
+}
+
+
+
+/* Thin sample site bar. Set the three colors to match the site (text needs 4.5:1 on the background). */
+:root { --sample-bar: 32px; }
+html[data-sample-bar='closed'] { --sample-bar: 0px; }
+.sample-bar {
+  --sb-bg: #ffe600;
+  --sb-text: #0b0a16;
+  --sb-link: #0b0a16;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 40px 0 12px;
+  overflow: hidden;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  font-size: 14px;
+  line-height: 32px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.sample-bar p { margin: 0; font: inherit; color: inherit; }
+.sample-bar a {
+  color: var(--sb-link);
+  font-weight: 600;
+  line-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sample-bar button {
+  position: absolute;
+  inset: 0 4px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+}
+.sample-bar button:hover { opacity: 0.75; }
+.sample-bar :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.sample-bar svg { display: block; width: 12px; height: 12px; }
+.sample-bar .sb-short { display: none; }
+html[data-sample-bar='closed'] .sample-bar { display: none; }
+html:not([data-sample-bar]) .sample-bar button { display: none; }
+@media (max-width: 719px) {
+  .sample-bar .sb-long { display: none; }
+  .sample-bar .sb-short { display: inline; }
+}
+@media (max-width: 359px) {
+  .sample-bar { gap: 8px; font-size: 13px; padding-left: 8px; padding-right: 34px; }
+}
+@media print { .sample-bar { display: none; } }
+@media (forced-colors: active) { .sample-bar { border-bottom: 1px solid; } }
+
+/* Photographs with depth (PhotoScene). The canvas sits exactly over the picture and shows once it has drawn. */
+.photo-scene { position: relative; overflow: hidden; pointer-events: none; }
+.photo-scene picture, .photo-scene span { display: contents; }
+.photo-scene img, .photo-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* The tiny turn keeps Chrome from leaving a strip undrawn when a sticky header covers part of the canvas. */
+.photo-scene canvas { opacity: 0; transform: rotate(0.001deg); }
+.photo-scene canvas[data-on] { opacity: 1; }
+
+/* No single words left on the last line of a paragraph. */
+@layer base { p, li, dd { text-wrap: pretty; } }
+
+/* The calendar button inside a date field gets the same clear outline as the field. */
+input[type="date"]:focus-within {
+  outline: 2px solid #00F0FF;
+  outline-offset: 2px;
+}
+
+/* Windows high contrast. The system swaps the colors, so chosen options and filled links need their own marks. */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) :not(svg, svg *, img, input) {
+    background: transparent !important;
+    color: HighlightText !important;
+  }
+  a:is([class*="bg-"], [class*="btn"], [class*="button"]):not(:focus-visible) { outline: 1px solid LinkText; outline-offset: -1px; }
+  :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 2px; }
 }

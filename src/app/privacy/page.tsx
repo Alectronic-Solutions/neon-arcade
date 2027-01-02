@@ -9,15 +9,14 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: 'privacy' },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: 'privacy' },
-  twitter: { title: TITLE, description: DESCRIPTION },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: 'privacy', images: ['og-image.jpg'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['og-image.jpg'] },
 }
 
 export default function PrivacyPage() {
   return (
     <LegalPageLayout
       title="Privacy Policy"
-      lastUpdated="June 29, 2026"
       intro="Neon Arcade ('we', 'us', or 'our') operates this website and our private event venue at 412 Retro Row, Sacramento, CA 95814. This policy explains what information we collect, how we use it, and the choices you have."
     >
       <LegalSection title="Information We Collect">
@@ -32,9 +31,15 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
+      <LegalSection title="The Chat">
+        <p>
+          Questions typed into the chat are sent to an AI service so it can answer from this website. Please don&apos;t type anything private there.
+        </p>
+      </LegalSection>
+
       <LegalSection title="Cookies and Tracking">
         <p>
-          The website currently uses only cookies that are necessary for basic functionality, such as remembering your menu state while browsing. We do not currently use third party analytics, advertising pixels, or tracking cookies. If that changes in the future, we will update this policy and our Cookie Policy in advance. See our <Link href="/cookies" className="text-neon-cyan hover:underline">Cookie Policy</Link> for more detail.
+          This website sets no cookies and has no analytics or advertising trackers. If that changes, we will update this policy first. See our <Link href="/cookies" className="link">Cookie Policy</Link> for more detail.
         </p>
       </LegalSection>
 
@@ -52,7 +57,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Your Rights and Choices">
         <p>
-          You can ask us to correct, update, or delete the information we hold about you at any time by emailing <a href="mailto:hello@neonarcade.com" className="text-neon-cyan hover:underline">hello@neonarcade.com</a>. We will respond to your request within a reasonable time.
+          You can ask us to correct, update, or delete the information we hold about you at any time by emailing <a href="mailto:hello@neonarcade.example" className="link">hello@neonarcade.example</a>. We will respond to your request within a reasonable time.
         </p>
       </LegalSection>
 
@@ -64,7 +69,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Changes to This Policy">
         <p>
-          We may update this Privacy Policy from time to time. Any changes will be posted on this page with a revised &ldquo;last updated&rdquo; date. Continued use of the website after changes are posted means you accept the updated policy.
+          We may update this Privacy Policy from time to time. Any changes will be posted on this page. Continued use of the website after changes are posted means you accept the updated policy.
         </p>
       </LegalSection>
 
@@ -76,7 +81,7 @@ export default function PrivacyPage() {
           Neon Arcade<br />
           412 Retro Row<br />
           Sacramento, CA 95814<br />
-          <a href="mailto:hello@neonarcade.com" className="text-neon-cyan hover:underline">hello@neonarcade.com</a>
+          <a href="mailto:hello@neonarcade.example" className="link">hello@neonarcade.example</a>
         </p>
       </LegalSection>
     </LegalPageLayout>

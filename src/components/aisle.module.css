@@ -1,0 +1,21 @@
+.track { height: 360svh; position: relative; }
+.stage { --p: 0; position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; background: #07060f; }
+.stage .view { position: absolute; inset: 0; }
+.copy { position: absolute; inset: 5.4rem 1.1rem auto; text-align: center; opacity: calc(1 - var(--p) * 7); }
+.title { font: 400 clamp(3.4rem, 16vw, 8rem)/0.9 var(--font-sign); color: #f3feff; text-shadow: 0 0 5px #00f0ff, 0 0 24px #00c8ff, 0 0 70px #0088ff; text-wrap: balance; }
+.lead { margin: 0.9rem auto 0; max-width: 21rem; font-size: 1.0625rem; line-height: 1.5; color: #f8f8ff; text-shadow: 0 0 10px #07060f, 0 1px 2px #07060f; }
+.signs li { position: absolute; z-index: 1; inset: 20% 1.1rem auto; text-align: center; font: 400 clamp(2.6rem, 11vw, 6rem)/1 var(--font-sign); color: #fff3fa; text-shadow: 0 0 4px #ff007f, 0 0 22px #ff007f, 0 0 60px #c0006a, 0 0 8px #07060f; text-wrap: balance; opacity: 0; transition: opacity 0.35s; }
+.signs li:nth-child(even) { color: #f3feff; text-shadow: 0 0 4px #00f0ff, 0 0 22px #00c8ff, 0 0 60px #0088ff, 0 0 8px #07060f; }
+.signs li[data-on] { opacity: 1; }
+.actions { position: absolute; z-index: 2; inset: auto 0 0; padding: 3.5rem 5.2rem max(1.4rem, env(safe-area-inset-bottom)) 1.1rem; display: flex; gap: 0.75rem; justify-content: center; background: linear-gradient(#0000, #07060fe6 60%); }
+@media (max-width: 767px) { .actions a:last-child { display: none; } .actions a { flex: 1; } }
+@media (min-width: 768px) { .actions { padding-inline: 2rem; } .lead { max-width: 30rem; font-size: 1.25rem; } }
+/* Wide screens: the words stand in the dark beside the doorway. */
+@media (min-aspect-ratio: 4/5) and (min-width: 768px) {
+  .copy { inset: 50% auto auto max(1.5rem, calc(50vw - 600px)); width: 38vw; text-align: left; translate: 0 -62%; }
+  .title { font-size: clamp(4.5rem, 10.5vw, 11rem); }
+  .lead { margin-inline: 0; }
+  .signs li { inset: 50% auto auto max(1.5rem, calc(50vw - 600px)); width: min(40vw, 40rem); text-align: left; translate: 0 -60%; }
+  .actions { justify-content: flex-start; padding-left: max(1.5rem, calc(50vw - 600px)); padding-bottom: 3rem; background: none; }
+}
+@media (prefers-reduced-motion: reduce) { .track { height: 100svh; min-height: 34rem; } }
